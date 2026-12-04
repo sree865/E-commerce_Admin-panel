@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <titl>Add</titl>
+</head>
+<body>
+    <h1>Add New Product</h1>
+
+    <form method="POST" action="/add-product">
+        <label>Product Name</label>
+        <input type="text" name="productName">
+
+        <label>Price</label>
+        <input type="number" name="price">
+
+        <label>Category</label>
+        <select name="category">
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+            <option value="home appliances">Home Appliances</option>
+            <option value="beauty">Beauty</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity">
+
+        <button class="add">Add Product</button>
+    </form>
+
+</body>
+</html>
