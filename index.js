@@ -1,12 +1,14 @@
-require("dotenv").config();
-
-const products = require("./products");
-
-const session = require("express-session");
-
 const express = require("express");
 
 const app = express();
+
+app.use(express.static("public"));
+
+require("dotenv").config();
+
+const products = require("./data/products.js");
+
+const session = require("express-session");
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
@@ -27,6 +29,10 @@ function checkAuth(req, res, next) {
 app.set("view engine", "ejs");
 
 app.get("/", (req, res) => {
+    if (req.session.admin) {
+        return res.redirect("/dashboard");
+    }
+
     res.render("login");
 });
 
@@ -58,6 +64,105 @@ app.get("/dashboard", checkAuth, (req, res) => {
 
 app.get("/products", checkAuth, (req , res) => {
     res.render("products", { products: products });
+});
+
+app.get("/add-product", checkAuth, (req, res) => {
+    res.render("add-product");
+});
+
+app.post("/add-product", checkAuth, (req, res) => {
+    const productName = req.body.productName;
+    const price = Number(req.body.price);
+    const category = req.body.category;
+    const quantity = Number(req.body.quantity);
+
+    if (!productName.trim() || !category) {
+        return res.status(400).send("Product name and category are required");
+    }
+
+    if (!Number.isFinite(price) || price <= 0) {
+        return res.status(400).send("Enter a valid price");
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 0) {
+        return res.status(400).send("Enter a valid quantity");
+    }
+
+    const newproduct = {
+        id: Math.max(...products.map(product => product.id)) + 1,
+        name: productName,
+        price: price,
+        category: category,
+        quantity: quantity
+    };
+
+    products.push(newproduct);
+
+    res.redirect("/products");
+});
+
+app.get("/edit-product/:id", checkAuth, (req, res) => {
+    const id = Number(req.params.id);
+    console.log(id)
+
+    const product = products.find((p) => p.id === id);
+
+    if (!product) {
+        return res.status(404).send("Product not found");
+    } 
+    console.log(product);
+
+    res.render("edit-product", { product: product });
+});
+
+
+app.post("/edit-product/:id", checkAuth, (req, res) => {
+    const id = Number(req.params.id);
+    console.log(id)
+    const product = products.find((p) => p.id === id);
+
+    if (!product) {
+        return res.status(404).send("Product not found");
+    }
+
+    const productName = req.body.productName;
+    const price = Number(req.body.price);
+    const category = req.body.category;
+    const quantity = Number(req.body.quantity);
+
+    if (!productName || !productName.trim() || !category) {
+        return res.status(400).send("Product name and category are required");
+    }
+
+    if (!Number.isFinite(price) || price <= 0) {
+        return res.status(400).send("Enter a valid price");
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 0) {
+        return res.status(400).send("Enter a valid quantity");
+    }
+
+    product.name = productName;
+    product.price = price;
+    product.category = category;
+    product.quantity = quantity;
+
+    res.redirect("/products");
+});
+
+
+app.post("/delete-product/:id", checkAuth, (req, res) => {
+    const id = Number(req.params.id);
+
+    const productIndex = products.findIndex((p) => p.id === id);
+
+    if (productIndex === -1) {
+        return res.status(404).send("Product not found");
+    }
+
+    products.splice(productIndex, 1);
+
+    res.redirect("/products");
 });
 
 const port = 3000;

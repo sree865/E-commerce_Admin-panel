@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <titl>Add</titl>
+    <title>Add</title>
 </head>
 <body>
     <h1>Add New Product</h1>
 
     <form method="POST" action="/add-product">
         <label>Product Name</label>
-        <input type="text" name="productName">
+        <input type="text" name="productName" required>
 
         <label>Price</label>
-        <input type="number" name="price">
+        <input type="number" name="price" required>
 
         <label>Category</label>
-        <select name="category">
+        <select name="category" required>
             <option value="electronics">Electronics</option>
             <option value="clothing">Clothing</option>
             <option value="home appliances">Home Appliances</option>
@@ -24,7 +24,7 @@
         </select>
 
         <label>Quantity</label>
-        <input type="number" name="quantity">
+        <input type="number" name="quantity" min="0" required>
 
         <button class="add">Add Product</button>
     </form>
