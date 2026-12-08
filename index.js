@@ -2,7 +2,9 @@ const express = require("express");
 
 const app = express();
 
-app.use(express.static("public"));
+const path = require("path");
+
+app.use(express.static(path.join(__dirname, "public")));
 
 require("dotenv").config();
 
@@ -165,7 +167,11 @@ app.post("/delete-product/:id", checkAuth, (req, res) => {
     res.redirect("/products");
 });
 
-const port = 3000;
+app.get("/test-css", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "css", "style.css"));
+});
+
+const port = process.env.PORT;
 
 app.listen(port, () => {
     console.log(`server running on port ${port}`);

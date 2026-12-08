@@ -6,23 +6,28 @@
     <title>Products</title>
 </head>
 <body>
-    <h1>View All Products</h1>
 
-    <% products.forEach((product) => { %>
-        <h2>
-            <%= product.name %>
-            <a href="/edit-product/<%= product.id %>">Edit</a>
-        </h2>
+    <div class="products-container">
 
-        <h2><%= product.price %></h2>
-        <h2><%= product.category %></h2>
-        <h2><%= product.quantity %></h2>
+        <h1>View All Products</h1>
 
-        <form method="POST" action="/delete-product/<%= product.id %>">
-            <button type="submit">Delete</button>
-        </form>
+        <% products.forEach((product) => { %>
+            <h2>
+                <%= product.name %>
+                <a href="/edit-product/<%= product.id %>">Edit</a>
+            </h2>
 
-    <% }) %>
-    
+            <h2><%= product.price %></h2>
+            <h2><%= product.category %></h2>
+            <h2><%= product.quantity %></h2>
+
+           <form method="POST" action="/delete-product/<%= product.id %>">
+                <button type="submit">Delete</button>
+            </form>
+
+        <% }) %>
+
+    </div>
+
 </body>
 </html>

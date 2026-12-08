@@ -4,21 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>ADMIN DASHBOARD</h1>
-    <h2>Welcome, Admin</h2>
-    <p>Manage your products here</p>
 
-    <form method="POST" action="/logout">
-        <button class="logout">Log Out</button>
-    </form>
+    <div class="dashboard-container">
 
-    <p>Manage your product here</p>
-    <a href="/products">View products</a>
+        <header class="dashboard-header">
+            <h1>ADMIN DASHBOARD</h1>
+            <h2>Welcome, Admin</h2>
+            <p>Manage your products here</p>
+        </header>
 
-    <p>Add your new product here</p>
-    <a href="/add-product">Add product</a>
+        <div class="dashboard-actions">
+
+            <div class="dashboard-card">
+                <h3>Products</h3>
+                <p>Manage your existing products.</p>
+                <a href="/products">View products</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Add products</h3>
+                <p>Add your new products to your store.</p>
+                <a href="/add-product">Add product</a>
+            </div>
+
+        </div>
+
+        <form method="POST" action="/logout">
+            <button class="logout">Log Out</button>
+        </form>
+
+    </div>
 
 </body>
 </html>
