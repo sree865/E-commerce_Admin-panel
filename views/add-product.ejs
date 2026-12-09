@@ -7,28 +7,31 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>Add New Product</h1>
 
-    <form method="POST" action="/add-product">
-        <label>Product Name</label>
-        <input type="text" name="productName" required>
+    <div class="add-product-container">
+        <h1>Add New Product</h1>
 
-        <label>Price</label>
-        <input type="number" name="price" required>
+        <form method="POST" action="/add-product">
+            <label>Product Name</label>
+            <input type="text" name="productName" required>
 
-        <label>Category</label>
-        <select name="category" required>
-            <option value="electronics">Electronics</option>
-            <option value="clothing">Clothing</option>
-            <option value="home appliances">Home Appliances</option>
-            <option value="beauty">Beauty</option>
-        </select>
+            <label>Price</label>
+            <input type="number" name="price" required>
 
-        <label>Quantity</label>
-        <input type="number" name="quantity" min="0" required>
+            <label>Category</label>
+            <select name="category" required>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+                <option value="home appliances">Home Appliances</option>
+                <option value="beauty">Beauty</option>
+            </select>
 
-        <button class="add">Add Product</button>
-    </form>
+            <label>Quantity</label>
+            <input type="number" name="quantity" min="0" required>
+
+            <button class="add">Add Product</button>
+        </form>
+    </div>
 
 </body>
 </html>

@@ -8,9 +8,19 @@ app.use(express.static(path.join(__dirname, "public")));
 
 require("dotenv").config();
 
-const products = require("./data/products.js");
-
 const session = require("express-session");
+
+const fs = require("fs");
+let products = [];
+
+fs.readFile("./data/product.json", "utf8", (err, data) => {
+    if(err) {
+        console.log(err);
+    } else {
+        products = JSON.parse(data);
+        console.log(products);
+    }
+});
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
@@ -99,8 +109,14 @@ app.post("/add-product", checkAuth, (req, res) => {
     };
 
     products.push(newproduct);
-
-    res.redirect("/products");
+    
+    fs.writeFile("./data/product.json", JSON.stringify(products, null, 2), "utf8", (err, data) => {
+        if(err) {
+            console.log(err);
+            return res.status(500).send("Unable to save product");
+        }
+        res.redirect("/products");
+    });
 });
 
 app.get("/edit-product/:id", checkAuth, (req, res) => {
@@ -149,7 +165,13 @@ app.post("/edit-product/:id", checkAuth, (req, res) => {
     product.category = category;
     product.quantity = quantity;
 
-    res.redirect("/products");
+    fs.writeFile("./data/product.json", JSON.stringify(products, null, 2), "utf8", (err) => {
+        if(err) {
+            console.log(err);
+            return res.status(500).send("Unable to edit product");
+        }
+        res.redirect("/products");
+    });
 });
 
 
@@ -164,7 +186,13 @@ app.post("/delete-product/:id", checkAuth, (req, res) => {
 
     products.splice(productIndex, 1);
 
-    res.redirect("/products");
+    fs.writeFile("./data/product.json", JSON.stringify(products, null, 2), "utf8", (err) => {
+        if(err) {
+            console.log(err);
+            return res.status(500).send("Unable to delete product");
+        }
+        res.redirect("/products");
+    });
 });
 
 app.get("/test-css", (req, res) => {
